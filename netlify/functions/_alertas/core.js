@@ -68,8 +68,8 @@ export async function construirMensagem(serviceKey) {
   for (const ev of eventos) {
     if (!ev.dataFesta || !/^\d{4}-\d{2}-\d{2}$/.test(ev.dataFesta)) continue;
     const diff = Math.round((new Date(ev.dataFesta + "T00:00:00Z") - hoje) / 86400000);
-    // Festas já passadas continuam a aparecer enquanto houver valor por receber (até 90 dias)
-    if (diff < -90 || diff > 30) continue;
+    // Só a própria data e para a frente (sem lembretes de festas passadas)
+    if (diff < 0 || diff > 30) continue;
     const row = custoBy[ev._key] || {};
     const extras = parseJ(row.extras, {});
     const pags = parseJ(row.pagamentos, []);
@@ -83,14 +83,12 @@ export async function construirMensagem(serviceKey) {
     const linhas = [];
 
     // Pendentes repetem-se TODOS os dias até ficarem resolvidos (contrato, assinatura, pagamento)
-    if (diff >= 0) {
+    {
       const st = statusContrato(ev);
       if (st === "none") linhas.push("📄 Sem contrato — criar e enviar");
       if (st === "pend" && diff <= 14) linhas.push("✍️ Contrato por assinar — pedir assinatura");
       if (diff <= 7 && pago === 0) linhas.push(`💶 Sem sinal registado — pedir pagamento (acordado ${eur(acordado)})`);
       else if (diff <= 7 && falta > 0) linhas.push(`💶 Falta pagar ${eur(falta)} — pedir o restante`);
-    } else if (falta > 0) {
-      linhas.push(`💶 Festa já passou — falta receber ${eur(falta)}`);
     }
     // Lembretes de decoração/catering marcados para hoje
     tarefas.forEach((t) => {
@@ -99,7 +97,7 @@ export async function construirMensagem(serviceKey) {
       }
     });
     if (linhas.length) {
-      const quando = diff < 0 ? `há ${-diff} dias` : diff === 0 ? "HOJE" : diff === 1 ? "amanhã" : `em ${diff} dias`;
+      const quando = diff === 0 ? "HOJE" : diff === 1 ? "amanhã" : `em ${diff} dias`;
       const tel = ev.telefone ? ` · 📞 ${ev.telefone}` : "";
       itens.push({ diff, texto: `🎉 ${ev.cliente || "—"} — ${fmtD(ev.dataFesta)} (${quando})${tel}\n${linhas.map((l) => "   " + l).join("\n")}` });
     }
