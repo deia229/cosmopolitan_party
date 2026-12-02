@@ -4091,6 +4091,29 @@ async function saveResStatus(){
   const{error}=await sb.from('cp_reservas_site').update({status:s,updated_at:new Date().toISOString()}).eq('id',curResId);
   if(error){showToast('Erro: '+error.message);return;}
   closeModal('resModal');loadReservas();showToast('✓ Estado: '+RES_ST_LBL[s]);
+  if(s==='confirmado'||s==='pago_sinal'){const r=resFull.find(x=>x.id===curResId);if(r)await inserirBarrisReserva(r);}
+}
+// Reserva confirmada/sinal pago → barris escolhidos no simulador entram nos serviços (Outros) do evento
+async function inserirBarrisReserva(r){
+  const b=resBreakdown(r);if(!b||!b.barris.length||!sb)return;
+  const dt=normEvDate(r.data_festa),ph=normPhone9(r.contacto),nm=normName(r.nome);
+  const cands=(eventos||[]).filter(e=>!e.arquivado&&normEvDate(e.dataFesta)===dt);
+  const ev=cands.find(e=>ph&&normPhone9(e.telefone||e._origTelefone)===ph)||cands.find(e=>nm&&(normName(e.cliente)===nm||nomesCompativeis(nm,normName(e.cliente))));
+  if(!ev){showToast('🍺 Barris não inseridos: não encontrei a festa de '+(r.nome||'')+' em '+fmtD(r.data_festa)+'. Cria a festa e volta a gravar o estado.');return;}
+  const key=evKey(ev);
+  const{data}=await sb.from('cp_event_costs').select('extras').eq('event_key',key).maybeSingle();
+  let ex={};try{ex=JSON.parse(data?.extras||'{}')||{};}catch(e){}
+  ex={espaco:[],decoracao:[],catering:[],outros:[],...ex};
+  const novos=b.barris.map(x=>({nome:'Barril '+x.nome,valor:x.v,origem:'reserva:'+r.id}))
+    .filter(n=>!ex.outros.some(o=>o.origem===n.origem&&o.nome===n.nome));
+  if(!novos.length)return;
+  ex.outros=[...ex.outros,...novos];
+  const{error}=await sb.from('cp_event_costs').upsert({event_key:key,event_cliente:ev._origCliente||ev.cliente||'',event_data:ev.dataFesta||'',extras:JSON.stringify(ex),updated_at:new Date().toISOString()},{onConflict:'event_key'});
+  if(error){showToast('Erro nos barris: '+error.message);return;}
+  extrasByKey[key]=ex;
+  if(ev.rowIndex===curEvIdx)curEvExtras=ex;
+  renderEventos(eventos);renderPulse();renderFin();
+  showToast('🍺 '+novos.length+' barril(is) inserido(s) em '+(ev.cliente||'evento'));
 }
 function abrirContactoRes(){
   const r=resFull.find(x=>x.id===curResId);if(!r)return;
