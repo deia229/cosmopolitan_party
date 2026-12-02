@@ -973,12 +973,26 @@ header{background:linear-gradient(135deg,var(--dark),var(--dark2));padding:0 20p
           <button class="btn btn-g" onclick="$('catDecoForm').style.display='none'">Cancelar</button>
         </div>
       </div>
+      <div id="catBarrilForm" style="display:none;background:var(--pink3);border-radius:10px;padding:12px;margin-bottom:10px">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--pink);margin-bottom:8px">🍺 Barril do catálogo</div>
+        <select id="catBarrilSel" onchange="catBarrilMudou()" style="width:100%;border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:13px;font-family:var(--font);outline:none;min-height:42px;margin-bottom:8px;background:var(--card)"></select>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+          <input id="catBarrilQtd" type="number" min="1" value="1" title="Quantidade" oninput="catBarrilMudou()" style="border:1px solid var(--border);border-radius:9px;padding:9px 8px;font-size:13px;font-family:var(--mono);outline:none;text-align:center;min-height:42px"/>
+          <input id="catBarrilValor" type="number" placeholder="€" style="border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:13px;font-family:var(--mono);outline:none;text-align:right;min-height:42px"/>
+        </div>
+        <div id="catBarrilHint" style="font-size:11px;color:var(--muted);margin-bottom:8px"></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-p" onclick="confirmarCatBarril()" style="flex:1">✓ Adicionar ao evento</button>
+          <button class="btn btn-g" onclick="$('catBarrilForm').style.display='none'">Cancelar</button>
+        </div>
+      </div>
       <!-- BOTÕES PARA ADICIONAR -->
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="btn btn-g" onclick="abrirNovoSrv('espaco','🏠 Espaço')">+ Espaço</button>
         <button class="btn btn-p" onclick="abrirCatDeco()">🎨 Decoração do catálogo</button>
         <button class="btn btn-g" onclick="abrirNovoSrv('decoracao','🎨 Decoração')">+ Decoração</button>
         <button class="btn btn-g" onclick="abrirNovoSrv('catering','🍽️ Catering')">+ Catering</button>
+        <button class="btn btn-p" onclick="abrirCatBarril()">🍺 Barris do catálogo</button>
         <button class="btn btn-g" onclick="abrirNovoSrv('outros','➕ Outro')">+ Outro</button>
       </div>
     </div>
@@ -2542,6 +2556,35 @@ function catDecoMudou(soQtd){
     $('catDecoHint').textContent=it.d||'';
   }
 }
+// ===== CATÁLOGO DE BARRIS (vão para Outros) — preços iguais ao simulador =====
+const BARRIL_CAT=[
+  {id:'b1',n:'Barril de Cerveja 30L',v:105,d:'~60 copos'},
+  {id:'b2',n:'Barril de Cerveja 50L',v:135,d:'~100 copos'},
+  {id:'b3',n:'Barril de Sangria Tinta 20L',v:110},
+  {id:'b4',n:'Barril de Somersby 15L',v:75},
+  {id:'b5',n:'Barril de Somersby 30L',v:150}
+];
+function abrirCatBarril(){
+  $('catBarrilSel').innerHTML=BARRIL_CAT.map(i=>`<option value="${i.id}">${esc(i.n)} — ${i.v}€</option>`).join('');
+  $('catBarrilQtd').value=1;
+  $('catBarrilForm').style.display='block';
+  catBarrilMudou();
+}
+function catBarrilMudou(){
+  const it=BARRIL_CAT.find(x=>x.id===$('catBarrilSel').value);if(!it)return;
+  const n=Math.max(1,parseInt($('catBarrilQtd').value)||1);
+  $('catBarrilValor').value=it.v*n;
+  $('catBarrilHint').textContent=`${n} × ${it.v}€${it.d?' · '+it.d:''}. Muda o valor se for preciso.`;
+}
+async function confirmarCatBarril(){
+  const it=BARRIL_CAT.find(x=>x.id===$('catBarrilSel').value);if(!it)return;
+  const n=Math.max(1,parseInt($('catBarrilQtd').value)||1);
+  const valor=parseFloat($('catBarrilValor').value)||0;
+  if(!curEvExtras.outros)curEvExtras.outros=[];
+  curEvExtras.outros.push({nome:n>1?`${n}× ${it.n}`:it.n,valor});
+  $('catBarrilForm').style.display='none';
+  await saveEvExtras(true);
+}
 async function confirmarCatDeco(){
   const it=decoCatFind($('catDecoSel').value);if(!it)return;
   const cores=$('catDecoCores').value.trim();
@@ -4091,29 +4134,6 @@ async function saveResStatus(){
   const{error}=await sb.from('cp_reservas_site').update({status:s,updated_at:new Date().toISOString()}).eq('id',curResId);
   if(error){showToast('Erro: '+error.message);return;}
   closeModal('resModal');loadReservas();showToast('✓ Estado: '+RES_ST_LBL[s]);
-  if(s==='confirmado'||s==='pago_sinal'){const r=resFull.find(x=>x.id===curResId);if(r)await inserirBarrisReserva(r);}
-}
-// Reserva confirmada/sinal pago → barris escolhidos no simulador entram nos serviços (Outros) do evento
-async function inserirBarrisReserva(r){
-  const b=resBreakdown(r);if(!b||!b.barris.length||!sb)return;
-  const dt=normEvDate(r.data_festa),ph=normPhone9(r.contacto),nm=normName(r.nome);
-  const cands=(eventos||[]).filter(e=>!e.arquivado&&normEvDate(e.dataFesta)===dt);
-  const ev=cands.find(e=>ph&&normPhone9(e.telefone||e._origTelefone)===ph)||cands.find(e=>nm&&(normName(e.cliente)===nm||nomesCompativeis(nm,normName(e.cliente))));
-  if(!ev){showToast('🍺 Barris não inseridos: não encontrei a festa de '+(r.nome||'')+' em '+fmtD(r.data_festa)+'. Cria a festa e volta a gravar o estado.');return;}
-  const key=evKey(ev);
-  const{data}=await sb.from('cp_event_costs').select('extras').eq('event_key',key).maybeSingle();
-  let ex={};try{ex=JSON.parse(data?.extras||'{}')||{};}catch(e){}
-  ex={espaco:[],decoracao:[],catering:[],outros:[],...ex};
-  const novos=b.barris.map(x=>({nome:'Barril '+x.nome,valor:x.v,origem:'reserva:'+r.id}))
-    .filter(n=>!ex.outros.some(o=>o.origem===n.origem&&o.nome===n.nome));
-  if(!novos.length)return;
-  ex.outros=[...ex.outros,...novos];
-  const{error}=await sb.from('cp_event_costs').upsert({event_key:key,event_cliente:ev._origCliente||ev.cliente||'',event_data:ev.dataFesta||'',extras:JSON.stringify(ex),updated_at:new Date().toISOString()},{onConflict:'event_key'});
-  if(error){showToast('Erro nos barris: '+error.message);return;}
-  extrasByKey[key]=ex;
-  if(ev.rowIndex===curEvIdx)curEvExtras=ex;
-  renderEventos(eventos);renderPulse();renderFin();
-  showToast('🍺 '+novos.length+' barril(is) inserido(s) em '+(ev.cliente||'evento'));
 }
 function abrirContactoRes(){
   const r=resFull.find(x=>x.id===curResId);if(!r)return;
