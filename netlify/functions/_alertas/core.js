@@ -41,6 +41,12 @@ function hojeLisboa() {
   return new Date(p + "T00:00:00Z");
 }
 
+function nomesCompat(a, b) {
+  const ta = a.split(" ").filter(Boolean), tb = b.split(" ").filter(Boolean);
+  const [s, l] = ta.length <= tb.length ? [ta, tb] : [tb, ta];
+  return s.length >= 2 && s.every((t) => l.includes(t));
+}
+
 export async function construirMensagem(serviceKey) {
   const [eventos, custos, contratos] = await Promise.all([
     fetchEventos(),
@@ -59,7 +65,10 @@ export async function construirMensagem(serviceKey) {
   function isConf(c) { return c.estado === "Confirmado" || !!c.data_confirmacao; }
   const statusContrato = (ev) => {
     const dt = ev.dataFesta, ph = phone9(ev.telefone);
-    const c = (ph && cByPD[ph + "|" + dt]) || cByND[normName(ev.cliente) + "|" + dt];
+    const nm = normName(ev.cliente);
+    const c = (ph && cByPD[ph + "|" + dt]) || cByND[nm + "|" + dt] ||
+      contratos.filter((x) => normDate(x.data_evento) === dt && nomesCompat(nm, normName(x.cliente)))
+        .sort((a, b) => (isConf(a) ? 1 : 0) - (isConf(b) ? 1 : 0)).pop();
     return !c ? "none" : isConf(c) ? "ok" : "pend";
   };
 
