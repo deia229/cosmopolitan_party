@@ -2306,7 +2306,7 @@ function renderEventos(evs){
       <td data-lbl="Data" style="font-family:var(--mono);font-size:12px">${fmtD(ev.dataFesta)}</td>
       <td data-lbl="Horário" style="font-size:12px;color:var(--muted)">${esc(ev.horaInicio||'—')}–${esc(ev.horaFim||'—')}</td>
       <td data-lbl="Total" style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--pink)">${eur(total)}</td>
-      <td data-lbl="Em falta" style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--${fc})">${eur(falta)}</td>
+      <td data-lbl="Em falta" style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--${fc})">${pago>total?`<span style="color:var(--blue,#2563eb)" title="Pago a mais">+${eur(pago-total)} a mais</span>`:eur(falta)}</td>
       <td data-lbl="Serviços"><span style="font-size:11px;color:var(--muted)" id="ev-srv-${ev.rowIndex}">…</span></td>
       <td data-lbl="" class="td-act"><button class="btn-ic" title="Registar pagamento" onclick="event.stopPropagation();openEvPagamento(${ev.rowIndex})" style="color:var(--pink);font-size:20px">💶</button></td>
     </tr>`;
@@ -2414,7 +2414,7 @@ async function openEvModal(idx){
   }
   $('evPag').innerHTML=`
     <div><div class="det-lbl">Total</div><div class="det-val big">${eur(total)}</div></div>
-    <div><div class="det-lbl">Em falta</div><div class="det-val" style="color:${falta<=0?'var(--green)':'var(--red)'};font-weight:700;font-size:16px">${eur(falta)}</div></div>
+    ${pago>total?`<div><div class="det-lbl">Pago a mais</div><div class="det-val" style="color:#2563eb;font-weight:700;font-size:16px">+${eur(pago-total)}</div></div>`:`<div><div class="det-lbl">Em falta</div><div class="det-val" style="color:${falta<=0?'var(--green)':'var(--red)'};font-weight:700;font-size:16px">${eur(falta)}</div></div>`}
     <div><div class="det-lbl">Pago</div><div class="det-val" style="color:var(--green);font-weight:700">${eur(pago)}</div></div>
     <div><div class="det-lbl">Caução</div><div class="det-val">${eur(ev.caucao)}</div></div>
     <div><div class="det-lbl">Limpeza</div><div class="det-val">${eur(ev.limpeza)}${ev.limpeza&&!limpezaOf(ev)?` <span style="font-size:10px;color:var(--muted);font-weight:400">(devolvido)</span>`:''}</div></div>`;
@@ -3464,7 +3464,7 @@ function renderEventosMes(a){
       </div>
       <div class="evf-cell"><span class="evf-cell-lbl">Acordo</span><div><div class="evf-num">${eur(acordo)}</div>${acordoSub}</div></div>
       <div class="evf-cell"><span class="evf-cell-lbl">Pago</span><div><div class="evf-num pos">${eur(pago)}</div></div></div>
-      <div class="evf-cell"><span class="evf-cell-lbl">Em Falta</span><div><div class="evf-num ${falta>0?'neg':''}">${falta>0?eur(falta):'✓'}</div></div></div>
+      <div class="evf-cell"><span class="evf-cell-lbl">Em Falta</span><div><div class="evf-num ${falta>0?'neg':''}" ${pago>acordo?'style="color:#2563eb"':''}>${falta>0?eur(falta):pago>acordo?'+'+eur(pago-acordo)+' a mais':'✓'}</div></div></div>
       <div class="evf-cell"><span class="evf-cell-lbl">Custos</span><div><div class="evf-num neg">${cus>0?eur(cus):'—'}</div></div></div>
       <div class="evf-cell"><span class="evf-cell-lbl">Margem</span><div><div class="evf-num ${mar>=0?'pos':'neg'}">${(mar>=0?'+':'')+eur(mar)}</div></div></div>
     </div>`;
@@ -3557,7 +3557,7 @@ function renderPagHistorico(){
     ${extrasV>0?`<div><div class="det-lbl">↑ inclui extras</div><div class="det-val" style="font-size:11px;color:var(--muted)">Base ${eur(totalBaseEv(ev))} + Serviços ${eur(extrasV)}</div></div>`:''}
     <div><div class="det-lbl">Pago</div><div class="det-val" style="color:var(--green);font-weight:700;font-size:15px">${eur(totalPago)}</div></div>
     ${pagosSheet>0&&pagosSupabase>0?`<div><div class="det-lbl" style="font-size:9px">Sheet: ${eur(pagosSheet)} · Registos: ${eur(pagosSupabase)}</div></div>`:''}
-    <div><div class="det-lbl">Em falta</div><div class="det-val" style="color:${falta<=0?'var(--green)':'var(--red)'};font-weight:700;font-size:15px">${eur(Math.max(0,falta))}</div></div>
+    ${falta<0?`<div><div class="det-lbl">Pago a mais</div><div class="det-val" style="color:#2563eb;font-weight:700;font-size:15px">+${eur(-falta)}</div></div>`:`<div><div class="det-lbl">Em falta</div><div class="det-val" style="color:${falta<=0?'var(--green)':'var(--red)'};font-weight:700;font-size:15px">${eur(Math.max(0,falta))}</div></div>`}
     <div><div class="det-lbl">Registos Supabase</div><div class="det-val">${curPagamentos.length} pagamento(s)</div></div>`;
   const hist=$('pagHistorico');if(!hist)return;
   // Mostrar pagamento da sheet se não há registos no Supabase
