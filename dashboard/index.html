@@ -1752,7 +1752,7 @@ function adAtualizarPreview(){
       <span class="ad-total-lbl">Total alterações</span>
       <span class="ad-total-val">${total>0?'+ ':''}${adFmtEur(total)}</span>
     </div>
-    <div class="ad-note">Estes valores acrescem aos já contratados na versão original do contrato ${esc(c.id||'')}. Restantes cláusulas mantêm-se inalteradas.</div>
+    <div class="ad-note">${total<0?'Estes valores deduzem-se aos já contratados':'Estes valores acrescem aos já contratados'} na versão original do contrato ${esc(c.id||'')}. Restantes cláusulas mantêm-se inalteradas.</div>
     <div class="ad-foot">Emitida em ${emissao}</div>
   `;
 }
@@ -3543,6 +3543,27 @@ function saveFinanceiro(){
 // PAGAMENTOS PARCIAIS
 function catEmoji(cat){return{Aluguer:'🏠',Decoração:'🎨',Catering:'🍽️',Caução:'🔒',Limpeza:'🧹',Outro:'➕'}[cat]||'💶';}
 
+// Acordado vs pago por categoria (Aluguer · Decoração · Catering · Outros)
+function pagPorCategoriaHtml(ev,pagosSheet){
+  if(!ev)return'';
+  const sumEx=k=>(curEvExtras[k]||[]).reduce((a,i)=>a+(+i.valor||0),0);
+  const pg=cats=>curPagamentos.filter(p=>cats.includes(p.categoria||'Outro')).reduce((a,p)=>a+(+p.valor||0),0);
+  const conhecidas=['Aluguer','Caução','Limpeza','Decoração','Catering'];
+  const linhas=[
+    {ic:'🏠',n:'Aluguer, caução e limpeza',ac:totalBaseEv(ev)+sumEx('espaco'),pa:pagosSheet+pg(['Aluguer','Caução','Limpeza'])},
+    {ic:'🎨',n:'Decoração',ac:sumEx('decoracao'),pa:pg(['Decoração'])},
+    {ic:'🍽️',n:'Catering',ac:sumEx('catering'),pa:pg(['Catering'])},
+    {ic:'➕',n:'Outros (barris, etc.)',ac:sumEx('outros'),pa:curPagamentos.filter(p=>!conhecidas.includes(p.categoria||'Outro')).reduce((a,p)=>a+(+p.valor||0),0)}
+  ].filter(l=>l.ac>0||l.pa>0);
+  if(linhas.length<2)return'';
+  const rows=linhas.map(l=>{
+    const d=l.ac-l.pa;
+    const st=d>0?`<span style="color:var(--red);font-weight:700">falta ${eur(d)}</span>`:d<0?`<span style="color:#2563eb;font-weight:700">+${eur(-d)} a mais</span>`:`<span style="color:var(--green);font-weight:700">✓ pago</span>`;
+    return`<div style="display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12.5px"><span>${l.ic} ${l.n}</span><span style="font-family:var(--mono);color:var(--muted)">${eur(l.pa)} / ${eur(l.ac)}</span><span style="font-family:var(--mono);min-width:96px;text-align:right">${st}</span></div>`;
+  }).join('');
+  return`<div style="grid-column:1/-1;margin-top:6px"><div class="det-lbl" style="margin-bottom:2px">Por categoria (pago / acordado)</div>${rows}</div>`;
+}
+
 function renderPagHistorico(){
   const ev=eventos.find(e=>e.rowIndex===curEvIdx);
   const total=ev?totalEvento(ev):0;
@@ -3558,7 +3579,8 @@ function renderPagHistorico(){
     <div><div class="det-lbl">Pago</div><div class="det-val" style="color:var(--green);font-weight:700;font-size:15px">${eur(totalPago)}</div></div>
     ${pagosSheet>0&&pagosSupabase>0?`<div><div class="det-lbl" style="font-size:9px">Sheet: ${eur(pagosSheet)} · Registos: ${eur(pagosSupabase)}</div></div>`:''}
     ${falta<0?`<div><div class="det-lbl">Pago a mais</div><div class="det-val" style="color:#2563eb;font-weight:700;font-size:15px">+${eur(-falta)}</div></div>`:`<div><div class="det-lbl">Em falta</div><div class="det-val" style="color:${falta<=0?'var(--green)':'var(--red)'};font-weight:700;font-size:15px">${eur(Math.max(0,falta))}</div></div>`}
-    <div><div class="det-lbl">Registos Supabase</div><div class="det-val">${curPagamentos.length} pagamento(s)</div></div>`;
+    <div><div class="det-lbl">Registos Supabase</div><div class="det-val">${curPagamentos.length} pagamento(s)</div></div>
+    ${pagPorCategoriaHtml(ev,pagosSheet)}`;
   const hist=$('pagHistorico');if(!hist)return;
   // Mostrar pagamento da sheet se não há registos no Supabase
   const sheetEntry=pagosSheet>0&&curPagamentos.length===0?
