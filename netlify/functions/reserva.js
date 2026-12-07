@@ -11,11 +11,11 @@ function parseTotalNum(s) {
 
 // Discriminação do valor — espelha o simulador do site (index.html).
 const TURNOS = {
-  "11h–16h": { nome: "Tarde", v: 300, ini: 11, fim: 16 },
-  "18h–23h": { nome: "Noite", v: 300, ini: 18, fim: 23 },
-  "08h–meia-noite": { nome: "Dia inteiro", v: 650, ini: 8, fim: 24 },
+  "11h–16h": { nome: "Tarde", v: 400, ini: 11, fim: 16 },
+  "18h–23h": { nome: "Noite", v: 400, ini: 18, fim: 23 },
+  "08h–meia-noite": { nome: "Dia inteiro", v: 750, ini: 8, fim: 24 },
 };
-const LIMPEZA = 125, CAUCAO = 100, HORA_EXTRA = 50;
+const LIMPEZA = 125, CAUCAO = 100, HORA_EXTRA = 75;
 
 function eur(n) {
   return n.toLocaleString("pt-PT", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + "€";
@@ -31,7 +31,7 @@ function breakdown(d) {
   const ent = hh(d.entrada), sai0 = hh(d.saida);
   let horasExtra = 0;
   if (ent !== null && sai0 !== null) {
-    const sai = sai0 <= ent ? sai0 + 24 : sai0;
+    const sai = Math.min(26, sai0 <= ent ? sai0 + 24 : sai0); // limite 02h
     horasExtra = Math.max(0, Math.ceil(Math.max(0, t.ini - ent) + Math.max(0, sai - t.fim) - 1e-9));
   }
   const barris = (d.barris && d.barris !== "nenhum" ? String(d.barris).split(", ") : [])

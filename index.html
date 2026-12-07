@@ -164,8 +164,8 @@
   .sim-times{display:flex;gap:14px}
   .tfield{flex:1;display:flex;flex-direction:column;gap:6px}
   .tfield span{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-  .tfield input{padding:12px 14px;border:1px solid #e6ddd2;border-radius:10px;font-family:'Montserrat',sans-serif;font-size:15px;color:var(--ink);background:var(--white)}
-  .tfield input:focus{outline:none;border-color:var(--rose)}
+  .tfield input,.tfield select{padding:12px 14px;border:1px solid #e6ddd2;border-radius:10px;font-family:'Montserrat',sans-serif;font-size:15px;color:var(--ink);background:var(--white)}
+  .tfield input:focus,.tfield select:focus{outline:none;border-color:var(--rose)}
   .sim-hint{font-size:12px;color:var(--gold);margin-top:10px;font-style:italic}
   .sim-barris{display:flex;flex-direction:column;gap:8px}
   .chk{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink);cursor:pointer;text-transform:none;letter-spacing:0;font-weight:300;margin:0}
@@ -352,11 +352,10 @@
       <div>
         <div class="subhead">Horários · por turnos</div>
         <ul class="cat-list">
-          <li><span>11h – 16h</span><span>300€</span></li>
-          <li><span>18h – 23h</span><span>300€</span></li>
-          <li><span>Dia inteiro · 08h – 24h</span><span>650€</span></li>
-          <li><span>Hora extra</span><span>50€/h</span></li>
-          <li><span>Hora extra noturna · 23h – 02h <small>(inclui licença de ruído)</small></span><span>75€/h</span></li>
+          <li><span>11h – 16h</span><span>400€</span></li>
+          <li><span>18h – 23h</span><span>400€</span></li>
+          <li><span>Dia inteiro · 08h – 24h</span><span>750€</span></li>
+          <li><span>Hora extra · até às 02h</span><span>75€/h</span></li>
         </ul>
         <p class="cat-note">Horário limite: 02h.</p>
       </div>
@@ -427,16 +426,16 @@
         <div class="sim-group">
           <label>Turno</label>
           <div class="sim-options" id="simTurno">
-            <button class="sim-opt active" data-k="tarde">Tarde · 11h–16h <em>300€</em></button>
-            <button class="sim-opt" data-k="noite">Noite · 18h–23h <em>300€</em></button>
-            <button class="sim-opt" data-k="dia">Dia inteiro · 08h–meia-noite <em>650€</em></button>
+            <button class="sim-opt active" data-k="tarde">Tarde · 11h–16h <em>400€</em></button>
+            <button class="sim-opt" data-k="noite">Noite · 18h–23h <em>400€</em></button>
+            <button class="sim-opt" data-k="dia">Dia inteiro · 08h–meia-noite <em>750€</em></button>
           </div>
         </div>
         <div class="sim-group">
-          <label>Horário <small>(extra fora do turno: 50€/h · após as 23h: 75€/h · limite 02h)</small></label>
+          <label>Horário <small>(hora extra: 75€/h · limite 02h)</small></label>
           <div class="sim-times">
-            <div class="tfield"><span>Entrada</span><input type="time" id="simEntrada" value="11:00" step="3600"></div>
-            <div class="tfield"><span>Saída</span><input type="time" id="simSaida" value="16:00" step="3600"></div>
+            <div class="tfield"><span>Entrada</span><select id="simEntrada"><option value="08:00">08:00</option><option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00" selected>11:00</option><option value="12:00">12:00</option><option value="13:00">13:00</option><option value="14:00">14:00</option><option value="15:00">15:00</option><option value="16:00">16:00</option><option value="17:00">17:00</option><option value="18:00">18:00</option><option value="19:00">19:00</option><option value="20:00">20:00</option><option value="21:00">21:00</option><option value="22:00">22:00</option><option value="23:00">23:00</option></select></div>
+            <div class="tfield"><span>Saída</span><select id="simSaida"><option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00">11:00</option><option value="12:00">12:00</option><option value="13:00">13:00</option><option value="14:00">14:00</option><option value="15:00">15:00</option><option value="16:00" selected>16:00</option><option value="17:00">17:00</option><option value="18:00">18:00</option><option value="19:00">19:00</option><option value="20:00">20:00</option><option value="21:00">21:00</option><option value="22:00">22:00</option><option value="23:00">23:00</option><option value="00:00">00:00</option><option value="01:00">01:00</option><option value="02:00">02:00</option></select></div>
           </div>
           <p class="sim-hint" id="simHint">Incluído no turno: 11h–16h</p>
         </div>
@@ -452,12 +451,12 @@
         </div>
       </div>
       <div class="sim-result">
-        <div class="sim-line"><span>Aluguer</span><span id="rAluguer">300€</span></div>
+        <div class="sim-line"><span>Aluguer</span><span id="rAluguer">400€</span></div>
         <div class="sim-line"><span>Horas extra <small id="rHorasN" style="color:var(--gold)"></small></span><span id="rHoras">0€</span></div>
         <div class="sim-line"><span>Barris</span><span id="rBarris">0€</span></div>
         <div class="sim-line"><span>Limpeza</span><span>125€</span></div>
         <div class="sim-line"><span>Caução <small style="color:var(--gold)">(reembolsável)</small></span><span>100€</span></div>
-        <div class="sim-line total"><span>Total a pagar</span><span id="rTotal">525€</span></div>
+        <div class="sim-line total"><span>Total a pagar</span><span id="rTotal">625€</span></div>
         <div class="sim-cau"><small>A caução (100€) é devolvida se o espaço estiver em conformidade após verificação.</small></div>
         <div class="rfield"><input type="text" id="rNome" placeholder="O teu nome"></div>
         <div class="rfield"><input type="tel" id="rTel" placeholder="Telefone / WhatsApp"></div>
@@ -479,7 +478,7 @@
       <div class="svc">
         <div class="svc-name">Espaço</div>
         <p>Aluguer por turnos, totalmente equipado.</p>
-        <div class="svc-price"><span>desde</span><strong>300€</strong><small>por turno</small></div>
+        <div class="svc-price"><span>desde</span><strong>400€</strong><small>por turno</small></div>
         <a href="#p-espaco" class="svc-link">Ver detalhes →</a>
       </div>
       <div class="svc">
@@ -572,9 +571,9 @@
 (function(){
   function eur(n){return n.toLocaleString('pt-PT',{minimumFractionDigits:(n%1?2:0),maximumFractionDigits:2})+'€';}
   var turnos={
-    tarde:{v:300,ini:11,fim:16,label:'11h–16h'},
-    noite:{v:300,ini:18,fim:23,label:'18h–23h'},
-    dia:{v:650,ini:8,fim:24,label:'08h–meia-noite'}
+    tarde:{v:400,ini:11,fim:16,label:'11h–16h'},
+    noite:{v:400,ini:18,fim:23,label:'18h–23h'},
+    dia:{v:750,ini:8,fim:24,label:'08h–meia-noite'}
   };
   var turnoKey='tarde';
   var entrada=document.getElementById('simEntrada');
@@ -599,23 +598,19 @@
     var t=turnos[turnoKey];
     var ent=pt(entrada.value), sai=pt(saida.value);
     if(sai<=ent) sai+=24;                       // passou a meia-noite
-    var LIMITE=26, NOITE=23;                    // limite 02h; hora extra noturna a partir das 23h
+    var LIMITE=26;                              // limite 02h
     var limitado=false;
     if(sai>LIMITE){sai=LIMITE;saida.value=hStr(LIMITE);limitado=true;}
     var antes=Math.max(0,t.ini-ent);
     var depois=Math.max(0,sai-t.fim);
     var horasExtra=Math.max(0,Math.ceil(antes+depois-1e-9));
-    var horasNoite=Math.max(0,Math.ceil(sai-Math.max(t.fim,NOITE)-1e-9));   // horas noturnas fora do turno (após as 23h): licença de ruído 25€/h
-    var he=horasExtra*50+horasNoite*25, barris=0;
+    var he=horasExtra*75, barris=0;
     document.querySelectorAll('#simBarris input:checked').forEach(function(c){barris+=+c.dataset.v;});
     var total=t.v+he+barris+125+100;
     hint.textContent='Incluído no turno: '+t.label+(limitado?' · limite de horário: 02h':'');
     document.getElementById('rAluguer').textContent=eur(t.v);
     document.getElementById('rHoras').textContent=eur(he);
-    var partes=[];
-    if(horasExtra)partes.push(horasExtra+'h');
-    if(horasNoite)partes.push(horasNoite+'h noturnas');
-    document.getElementById('rHorasN').textContent=partes.length?('('+partes.join(' + ')+')'):'';
+    document.getElementById('rHorasN').textContent=horasExtra?('('+horasExtra+'h)'):'';
     document.getElementById('rBarris').textContent=eur(barris);
     document.getElementById('rTotal').textContent=eur(total);
   }
