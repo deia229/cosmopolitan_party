@@ -164,8 +164,8 @@
   .sim-times{display:flex;gap:14px}
   .tfield{flex:1;display:flex;flex-direction:column;gap:6px}
   .tfield span{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-  .tfield input{padding:12px 14px;border:1px solid #e6ddd2;border-radius:10px;font-family:'Montserrat',sans-serif;font-size:15px;color:var(--ink);background:var(--white)}
-  .tfield input:focus{outline:none;border-color:var(--rose)}
+  .tfield input,.tfield select{padding:12px 14px;border:1px solid #e6ddd2;border-radius:10px;font-family:'Montserrat',sans-serif;font-size:15px;color:var(--ink);background:var(--white)}
+  .tfield input:focus,.tfield select:focus{outline:none;border-color:var(--rose)}
   .sim-hint{font-size:12px;color:var(--gold);margin-top:10px;font-style:italic}
   .sim-barris{display:flex;flex-direction:column;gap:8px}
   .chk{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink);cursor:pointer;text-transform:none;letter-spacing:0;font-weight:300;margin:0}
@@ -355,7 +355,7 @@
           <li><span>11h – 16h</span><span>400€</span></li>
           <li><span>18h – 23h</span><span>400€</span></li>
           <li><span>Dia inteiro · 08h – 24h</span><span>750€</span></li>
-          <li><span>Hora extra</span><span>75€/h</span></li>
+          <li><span>Hora extra · até às 02h</span><span>75€/h</span></li>
         </ul>
         <p class="cat-note">Horário limite: 02h.</p>
       </div>
@@ -434,8 +434,8 @@
         <div class="sim-group">
           <label>Horário <small>(hora extra: 75€/h · limite 02h)</small></label>
           <div class="sim-times">
-            <div class="tfield"><span>Entrada</span><input type="time" id="simEntrada" value="11:00" step="3600"></div>
-            <div class="tfield"><span>Saída</span><input type="time" id="simSaida" value="16:00" step="3600"></div>
+            <div class="tfield"><span>Entrada</span><select id="simEntrada"><option value="08:00">08:00</option><option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00" selected>11:00</option><option value="12:00">12:00</option><option value="13:00">13:00</option><option value="14:00">14:00</option><option value="15:00">15:00</option><option value="16:00">16:00</option><option value="17:00">17:00</option><option value="18:00">18:00</option><option value="19:00">19:00</option><option value="20:00">20:00</option><option value="21:00">21:00</option><option value="22:00">22:00</option><option value="23:00">23:00</option></select></div>
+            <div class="tfield"><span>Saída</span><select id="simSaida"><option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00">11:00</option><option value="12:00">12:00</option><option value="13:00">13:00</option><option value="14:00">14:00</option><option value="15:00">15:00</option><option value="16:00" selected>16:00</option><option value="17:00">17:00</option><option value="18:00">18:00</option><option value="19:00">19:00</option><option value="20:00">20:00</option><option value="21:00">21:00</option><option value="22:00">22:00</option><option value="23:00">23:00</option><option value="00:00">00:00</option><option value="01:00">01:00</option><option value="02:00">02:00</option></select></div>
           </div>
           <p class="sim-hint" id="simHint">Incluído no turno: 11h–16h</p>
         </div>

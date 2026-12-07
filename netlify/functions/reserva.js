@@ -31,7 +31,7 @@ function breakdown(d) {
   const ent = hh(d.entrada), sai0 = hh(d.saida);
   let horasExtra = 0;
   if (ent !== null && sai0 !== null) {
-    const sai = sai0 <= ent ? sai0 + 24 : sai0;
+    const sai = Math.min(26, sai0 <= ent ? sai0 + 24 : sai0); // limite 02h
     horasExtra = Math.max(0, Math.ceil(Math.max(0, t.ini - ent) + Math.max(0, sai - t.fim) - 1e-9));
   }
   const barris = (d.barris && d.barris !== "nenhum" ? String(d.barris).split(", ") : [])
