@@ -11,11 +11,11 @@ function parseTotalNum(s) {
 
 // Discriminação do valor — espelha o simulador do site (index.html).
 const TURNOS = {
-  "11h–16h": { nome: "Tarde", v: 300, ini: 11, fim: 16 },
-  "18h–23h": { nome: "Noite", v: 300, ini: 18, fim: 23 },
-  "08h–meia-noite": { nome: "Dia inteiro", v: 650, ini: 8, fim: 24 },
+  "11h–16h": { nome: "Tarde", v: 400, ini: 11, fim: 16 },
+  "18h–23h": { nome: "Noite", v: 400, ini: 18, fim: 23 },
+  "08h–meia-noite": { nome: "Dia inteiro", v: 750, ini: 8, fim: 24 },
 };
-const LIMPEZA = 125, CAUCAO = 100, HORA_EXTRA = 50;
+const LIMPEZA = 125, CAUCAO = 100, HORA_EXTRA = 75;
 
 function eur(n) {
   return n.toLocaleString("pt-PT", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + "€";
