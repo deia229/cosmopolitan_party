@@ -1473,14 +1473,6 @@ function findContrato(ev){
     const cand=contratosAll.filter(x=>!x.substituidoPor&&normEvDate(x.dataEvento)===dt&&nomesCompativeis(nm,normName(x.cliente)));
     if(cand.length)return cand.find(x=>x.confirmado)||cand[cand.length-1];
   }
-  // Data da festa alterada: contrato com nome compatível (≤60 dias de diferença) que não pertence a outra festa da mesma pessoa
-  if(nm&&dt){
-    const outras=(eventos||[]).filter(e=>e!==ev&&!e.arquivado&&nomesCompativeis(nm,normName(e.cliente)));
-    const dias=x=>Math.abs((new Date(normEvDate(x.dataEvento)+'T00:00:00')-new Date(dt+'T00:00:00'))/864e5);
-    const cand=contratosAll.filter(x=>!x.substituidoPor&&nomesCompativeis(nm,normName(x.cliente))&&dias(x)<=60&&!outras.some(e=>normEvDate(e.dataFesta)===normEvDate(x.dataEvento)))
-      .sort((a,b)=>dias(a)-dias(b));
-    if(cand.length)return cand[0];
-  }
   if(ph&&!(eventos||[]).some(e=>e!==ev&&normPhone9(e.telefone)===ph&&!e.arquivado)){
     const l=contratosAll.filter(x=>normPhone9(x.telefone)===ph&&!x.substituidoPor);
     return l.length?l[l.length-1]:null;
