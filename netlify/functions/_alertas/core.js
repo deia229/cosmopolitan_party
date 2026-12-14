@@ -68,6 +68,10 @@ export async function construirMensagem(serviceKey) {
     const nm = normName(ev.cliente);
     const c = (ph && cByPD[ph + "|" + dt]) || cByND[nm + "|" + dt] ||
       contratos.filter((x) => normDate(x.data_evento) === dt && nomesCompat(nm, normName(x.cliente)))
+        .sort((a, b) => (isConf(a) ? 1 : 0) - (isConf(b) ? 1 : 0)).pop() ||
+      contratos.filter((x) => nomesCompat(nm, normName(x.cliente)) &&
+        Math.abs((new Date(normDate(x.data_evento) + "T00:00:00Z") - new Date(dt + "T00:00:00Z")) / 86400000) <= 60 &&
+        !eventos.some((e) => e !== ev && nomesCompat(nm, normName(e.cliente)) && e.dataFesta === normDate(x.data_evento)))
         .sort((a, b) => (isConf(a) ? 1 : 0) - (isConf(b) ? 1 : 0)).pop();
     return !c ? "none" : isConf(c) ? "ok" : "pend";
   };
