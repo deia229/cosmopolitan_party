@@ -301,7 +301,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--pink);cursor:poin
       <div id="diaInteiroRow" style="display:none;margin-top:6px">
         <div class="iva-row">
           <label class="toggle"><input type="checkbox" id="diaInteiro" onchange="updatePreview()"><span class="slider"></span></label>
-          <span style="font-size:13px">Dia inteiro <strong style="color:var(--pink)">— 650€</strong></span>
+          <span style="font-size:13px">Dia inteiro <strong style="color:var(--pink)">— 750€</strong></span>
         </div>
         <div style="font-size:11px;color:var(--muted);margin-top:2px">Substitui o cálculo por horas. Inclui todo o dia.</div>
       </div>
@@ -310,7 +310,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--pink);cursor:poin
     <div class="sec">
       <div class="sec-label">Pack</div>
       <div class="f"><label>Selecionar pack</label><select id="packSel"><option value="">Sem pack (só espaço)</option><option value="no-space">Sem espaço (cliente já alugou)</option></select></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:4px" id="packHint">Sem pack: aluguer do espaço — 300€ até 5h ou 650€ dia inteiro.</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px" id="packHint">Sem pack: aluguer do espaço — 400€ por turno de 5h ou 750€ dia inteiro.</div>
     </div>
 
     <div class="sec">
@@ -512,7 +512,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--pink);cursor:poin
           <div class="tc-group-title">5. Evento</div>
           <div class="tc-item">A entrada no espaço é permitida apenas dentro do horário contratado.</div>
           <div class="tc-item">Deve ser respeitado o horário de entrada e saída. Existe tolerância de 10 minutos para desocupação.</div>
-          <div class="tc-item">O não cumprimento do horário implica cobrança de hora extra (50 €/hora).</div>
+          <div class="tc-item">O não cumprimento do horário implica cobrança de hora extra (75 €/hora).</div>
           <div class="tc-item">O som deve ser controlado, respeitando os limites legais (Dec.-Lei n.º 9/2007) — especialmente entre as 23h e as 7h.</div>
           <div class="tc-item">A Cosmopolitan Party reserva-se o direito de cancelar ou interromper eventos que coloquem em risco o espaço, pessoas ou vizinhança.</div>
         </div>
@@ -729,7 +729,7 @@ const PACKS = [
    description:'Decoração + catering, sem complicações (até 40). Espaço não incluído.',
    sections:[
      {t:'Decoração — Essencial',items:['Painel / backdrop','Arco de balões','Número em LED','Mesa de apoio decorada']},
-     {t:'Catering — Kit Essencial finger food (até 40)',items:['50 mini hot dogs','50 mini pizzas','25 mini hambúrgueres','130 mini salgados fritos','Tábuas: queijo e frutas','3 L de sopa']},
+     {t:'Catering — Kit Essencial finger food (ideal até 40)',items:['50 mini hot dogs','50 mini pizzas','25 mini hambúrgueres','130 mini salgados fritos','Tábuas: mexicana e frutas','3 L de sopa']},
      {t:'Nota',items:['Aluguer do espaço não incluído (à parte, com o Ivo)']},
    ]},
   {id:'signature-party',name:'Signature Party',price:750,includesSpace:false,horasBase:24,
@@ -743,15 +743,15 @@ const PACKS = [
    description:'Decoração Signature + Kit Festa (até 80). Mesa Posta opcional. Espaço não incluído.',
    sections:[
      {t:'Decoração — Signature',items:['Palco premium','Flores','Coordenação cromática total']},
-     {t:'Catering — Kit Festa finger food (até 80)',items:['75 mini hot dogs','75 mini pizzas','50 mini hambúrgueres','260 mini salgados fritos','Tábuas: queijo, frutas e mexicana','8 L de sopa']},
+     {t:'Catering — Kit Festa finger food (ideal até 80)',items:['75 mini hot dogs','75 mini pizzas','50 mini hambúrgueres','260 mini salgados fritos','Tábuas: queijo, frutas e mexicana','8 L de sopa']},
      {t:'Opcional',items:['Mesa Posta — 7,5€/pessoa (já tem decoração; adicionar na Decoração)','Experiência Luxe — 2500€, bespoke, à parte']},
      {t:'Nota',items:['Aluguer do espaço não incluído (à parte, com o Ivo)']},
    ]},
 ];
 
 const EXTRAS = [
-  {id:'kit-essencial',name:'Kit Essencial finger food (até 40)',price:420,cat:'Catering',desc:'50 hot dogs, 50 pizzas, 25 hambúrgueres, 130 salgados, tábuas (queijo, frutas), 3L sopa'},
-  {id:'kit-festa',name:'Kit Festa finger food (até 80)',price:695,cat:'Catering',desc:'75 hot dogs, 75 pizzas, 50 hambúrgueres, 260 salgados, tábuas (queijo, frutas, mexicana), 8L sopa'},
+  {id:'kit-essencial',name:'Kit Essencial finger food (ideal até 40)',price:420,cat:'Catering',desc:'50 hot dogs, 50 pizzas, 25 hambúrgueres, 130 salgados, tábuas (mexicana, frutas), 3L sopa'},
+  {id:'kit-festa',name:'Kit Festa finger food (ideal até 80)',price:730,cat:'Catering',desc:'75 hot dogs, 75 pizzas, 50 hambúrgueres, 260 salgados, tábuas (queijo, frutas, mexicana), 8L sopa'},
   {id:'menu-pp',name:'Menu Completo por pessoa',price:25,cat:'Catering',desc:'Entradas + Prato + Sobremesa + Bebidas (mín. 15p)',included:'Entradas: Paté de Atum, Paté de Delícias do Mar, 100 Miniaturas, Tostas\nPrato Principal (escolher 2): Bacalhau com Natas, Arroz de Pato, Empadão de Carne, Strogonoff de Frango (c/ arroz)\nSobremesas (escolher 3): Arroz Doce, Cheesecake de Morangos, Crumble de Maçã, Mousse de Chocolate, Bolo de Bolacha, Bolo Brigadeiro de Chocolate, Torta de Laranja, Tarte de Amêndoa\nBebidas (incluídas): Água, Icea, Coca-Cola, Sumos (Laranja/Ananás)\nUpgrade premium +5€/pessoa: troca um prato por Bacalhau Espiritual ou Lombo de Porco Assado (c/ arroz)\nMínimo 15 pessoas'},
   {id:'menu-premium-pp',name:'Upgrade Premium Menu (por pessoa)',price:5,cat:'Catering',desc:'Troca um prato por Bacalhau Espiritual ou Lombo de Porco Assado (c/ arroz) — +5€/pessoa'},
   {id:'pack-sobremesas-20',name:'Pack Sobremesas (20 pessoas)',price:60,cat:'Catering',desc:'Sobremesas para ~20 pessoas — escolher 3 de 8',included:'Para ~20 pessoas\nEscolher 3 de 8: Arroz Doce, Cheesecake de Morangos, Crumble de Maçã, Mousse de Chocolate, Bolo de Bolacha, Bolo Brigadeiro de Chocolate, Torta de Laranja, Tarte de Amêndoa'},
@@ -765,7 +765,7 @@ const EXTRAS = [
   {id:'canape-tartelete',name:'Tartelete de queijo de cabra e cebola caramelizada (un.)',price:1.90,cat:'Catering',desc:'Canapé frio · mínimo 6 unidades'},
   {id:'canape-folhado',name:'Folhado de brie com compota de morango (un.)',price:1.90,cat:'Catering',desc:'Canapé quente · mínimo 6 unidades'},
   {id:'canape-patanisca',name:'Patanisca de bacalhau (un.)',price:2.30,cat:'Catering',desc:'Canapé quente · mínimo 6 unidades'},
-  {id:'tabua-queijos',name:'Tábua de queijos e enchidos',price:50,cat:'Catering',desc:'Serve ~25 pessoas'},
+  {id:'tabua-queijos',name:'Tábua de queijos e enchidos',price:55,cat:'Catering',desc:'Serve ~25 pessoas'},
   {id:'tabua-mexicana',name:'Tábua mexicana',price:30,cat:'Catering',desc:'Serve ~25 pessoas'},
   {id:'tabua-frutas',name:'Tábua de frutas variadas',price:35,cat:'Catering',desc:'Serve ~25 pessoas'},
   {id:'rechaud-kg',name:'Prato quente em réchaud (por kg)',price:48.75,cat:'Catering',desc:'Bacalhau com natas ou Arroz de pato, à escolha'},
@@ -774,7 +774,7 @@ const EXTRAS = [
   {id:'desloc-montagem',name:'Deslocação + montagem do buffet',price:35,cat:'Catering',desc:'Entrega, montagem e desmontagem (Lisboa)'},
   {id:'limonada-25',name:'Limonada com hortelã 2,5 L',price:20,cat:'Bebidas',desc:'2,5 litros'},
   {id:'sumo-laranja-25',name:'Sumo de laranja 2,5 L',price:20,cat:'Bebidas',desc:'2,5 litros'},
-  {id:'hora-extra',name:'Hora Extra de Espaço',price:50,cat:'Espaço',desc:'Por cada hora além do contratado'},
+  {id:'hora-extra',name:'Hora Extra de Espaço',price:75,cat:'Espaço',desc:'Por cada hora além do contratado'},
   {id:'limpeza',name:'Serviço de Limpeza',price:125,cat:'Espaço',desc:'Limpeza após o evento'},
   {id:'caucao',name:'Caução',price:100,cat:'Espaço',desc:'Depósito reembolsável'},
   {id:'kit-bebidas-20',name:'🥤 Kit Bebidas (20 pessoas)',price:50,cat:'Bebidas',desc:'Bebidas não-alcoólicas para ~20 pessoas — água incluída + escolher 2 opções',included:'Para ~20 pessoas\nÁgua sempre incluída\nEscolher 2 opções entre: Icea (vários sabores), Coca-Cola, Sumos (Laranja/Ananás)'},
@@ -1046,8 +1046,8 @@ function calcHours(){
 }
 
 function calcSpacePrice(){
-  if($('diaInteiro').checked) return 650;
-  return 300;
+  if($('diaInteiro').checked) return 750;
+  return 400;
 }
 
 function calcTotals(){
@@ -1058,7 +1058,7 @@ function calcTotals(){
     const h = calcHours();
     const hBase = pack.horasBase||5;
     horasExtra = h>hBase ? Math.ceil(h-hBase) : 0;
-    packPrice = pack.price + horasExtra*50;
+    packPrice = pack.price + horasExtra*75;
   } else if(isNoSpace()){
     packPrice = 0;
   } else {
@@ -1135,9 +1135,9 @@ function updatePreview(){
     const h=calcHours();
     const hBase=pack.horasBase||5;
     const hExtra=(h>hBase)?Math.ceil(h-hBase):0;
-    const extraCharge=hExtra*50;
+    const extraCharge=hExtra*75;
     $('packSectionH2').textContent='Pack incluído — '+pack.name;
-    $('packHint').textContent=pack.description+(hExtra>0?' · +'+hExtra+'h extra ('+hExtra+'×50€ = '+extraCharge+'€)':'');
+    $('packHint').textContent=pack.description+(hExtra>0?' · +'+hExtra+'h extra ('+hExtra+'×75€ = '+extraCharge+'€)':'');
     let html='<div class="pack-box">';
     html+='<div class="pack-box-name">'+pack.name+'</div>';
     html+='<div class="pack-box-desc">'+pack.description+'</div>';
@@ -1164,8 +1164,8 @@ function updatePreview(){
     $('packSection').style.display = 'block';
     $('diaInteiroRow').style.display = 'block';
     $('packSectionH2').textContent='Espaço — sem pack';
-    $('packHint').textContent = diaInteiro ? 'Dia inteiro: 650€.' : 'Aluguer do espaço: 300€.';
-    const spaceLabel = diaInteiro ? 'Dia inteiro (650€)' : 'Até 5 horas (300€)';
+    $('packHint').textContent = diaInteiro ? 'Dia inteiro: 750€.' : 'Aluguer do espaço: 400€ por turno de 5h.';
+    const spaceLabel = diaInteiro ? 'Dia inteiro (750€)' : 'Turno de 5 horas (400€)';
     const paxVal = parseInt($('ePax').value)||0;
     const capLine = paxVal>0
       ? '<div class="espaco-item"><span class="ck">✓</span><span>Capacidade para '+paxVal+' pessoas</span></div>'

@@ -127,10 +127,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--pink)}
       <div class="sec-label">Pack de catering</div>
       <div class="f"><select id="packSel" onchange="render()">
         <option value="menu">Menu Completo por Pessoa (25€/p)</option>
-        <option value="kit-30">Kit 30/40 pessoas — 395€</option>
-        <option value="kit-50">Kit 50 pessoas — 515€</option>
-        <option value="kit-70">Kit 70 pessoas — 655€</option>
-        <option value="kit-100">Kit 100 pessoas — 770€</option>
+        <option value="kit-30">Kit Essencial (ideal até 40) — 420€</option>
+        <option value="kit-70">Kit Festa (ideal até 80) — 730€</option>
         <option value="tabuleiros">Tabuleiros quentes (4kg ≈ 20p)</option>
       </select></div>
     </div>
@@ -205,12 +203,12 @@ const MENU = {
 
 // Kits com quantidades fixas
 const KITS = {
-  'kit-30': {name:'Kit 30/40 pessoas', price:395, items:[
+  'kit-30': {name:'Kit Essencial (ideal até 40)', price:420, items:[
     {name:'Mini hot dogs', qty:50, unit:'un'},
     {name:'Mini pizzas', qty:50, unit:'un'},
     {name:'Mini hambúrgueres', qty:25, unit:'un'},
     {name:'Mini salgados fritos', qty:130, unit:'un'},
-    {name:'Tábua de queijos', qty:1, unit:'un'},
+    {name:'Tábua mexicana', qty:1, unit:'un'},
     {name:'Tábua de frutas', qty:1, unit:'un'},
     {name:'Sopa', qty:3, unit:'L'},
   ]},
@@ -224,7 +222,7 @@ const KITS = {
     {name:'Tábua mexicana', qty:1, unit:'un'},
     {name:'Sopa', qty:5, unit:'L'},
   ]},
-  'kit-70': {name:'Kit 70 pessoas', price:655, items:[
+  'kit-70': {name:'Kit Festa (ideal até 80)', price:730, items:[
     {name:'Mini hot dogs', qty:75, unit:'un'},
     {name:'Mini pizzas', qty:75, unit:'un'},
     {name:'Mini hambúrgueres', qty:50, unit:'un'},
@@ -232,7 +230,7 @@ const KITS = {
     {name:'Tábua de queijos', qty:1, unit:'un'},
     {name:'Tábua de frutas', qty:1, unit:'un'},
     {name:'Tábua mexicana', qty:1, unit:'un'},
-    {name:'Sopa', qty:10, unit:'L'},
+    {name:'Sopa', qty:8, unit:'L'},
   ]},
   'kit-100': {name:'Kit 100 pessoas', price:770, items:[
     {name:'Mini hot dogs', qty:100, unit:'un'},
